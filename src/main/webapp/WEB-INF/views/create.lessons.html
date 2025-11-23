@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a New Lesson</title>
+    <link rel="stylesheet" href="path-to-your-css-file.css">
+</head>
+<body>
+<h1>Create a New Lesson</h1>
+<!-- Form for creating a new lesson -->
+<form action="/lessons/create" method="POST">
+    <div>
+        <label for="title">Lesson Title:</label>
+        <input type="text" id="title" name="title" required placeholder="Enter lesson title" />
+    </div>
+    <div>
+        <label for="publisher date">Lesson Publisher Date:</label>
+        <input type="date" id="publisher date" name="publisher date" required />
+    </div>
+    <div>
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" rows="4" placeholder="Enter lesson description" required></textarea>
+    </div>
+
+    <div>
+        <label for="lesson">Lesson's Name:</label>
+        <input type="text" id="lesson" name="lesson" required placeholder="Enter lessons's name" />
+    </div>
+    <button type="submit">Create Lesson</button>
+</form>
+<!-- Link to return to the lesson list -->
+<a href="/lessons">Back to Lesson List</a>
+</body>
+</html>
