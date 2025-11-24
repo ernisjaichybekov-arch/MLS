@@ -1,7 +1,6 @@
 package peaksoft.config;
 
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -16,10 +15,12 @@ import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 
 @Configuration
 @EnableWebMvc
-@RequiredArgsConstructor
 @ComponentScan("peaksoft")
+@RequiredArgsConstructor
 public class WebAppConfig implements WebMvcConfigurer {
+
     private final ApplicationContext applicationContext;
+
     @Bean
     public SpringResourceTemplateResolver templateResolver() {
         SpringResourceTemplateResolver templateResolver = new SpringResourceTemplateResolver();
@@ -29,7 +30,8 @@ public class WebAppConfig implements WebMvcConfigurer {
         return templateResolver;
     }
 
-    private SpringTemplateEngine templateEngine() {
+    @Bean
+    public SpringTemplateEngine templateEngine() {
         SpringTemplateEngine templateEngine = new SpringTemplateEngine();
         templateEngine.setTemplateResolver(templateResolver());
         templateEngine.setEnableSpringELCompiler(true);
@@ -38,8 +40,8 @@ public class WebAppConfig implements WebMvcConfigurer {
 
     @Override
     public void configureViewResolvers(ViewResolverRegistry registry) {
-        ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
-        viewResolver.setTemplateEngine(templateEngine());
-        registry.viewResolver(viewResolver);
+        ThymeleafViewResolver resolver = new ThymeleafViewResolver();
+        resolver.setTemplateEngine(templateEngine());
+        registry.viewResolver(resolver);
     }
 }
